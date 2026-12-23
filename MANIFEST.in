@@ -1,0 +1,2 @@
+include examples/*.py tests/*.py docs/README.md docs/*.png
+global-exclude *.so *.pyc

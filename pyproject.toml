@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=77.0.3", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nard"
+version = "0.1.0"
+readme = "README.md"
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE", "nard/_vendor/COPYING"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Fortran",
+    "Topic :: Scientific/Engineering :: Mathematics",
+]
+description = "Sparse Bayesian regression with ARD, RVM and network ARD"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "scipy>=1.10", "scikit-learn>=1.6"]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+examples = ["matplotlib>=3.7", "threadpoolctl>=3.1"]
+
+[project.urls]
+Paper = "https://proceedings.mlr.press/v267/zhang25co.html"
+
+[tool.setuptools]
+packages = ["nard", "nard._vendor", "nard._core", "nard._solvers", "nard.linear_model", "nard.metrics"]
+include-package-data = false
+
+[tool.setuptools.package-data]
+nard = ["_vendor/*.f90", "_vendor/COPYING", "_vendor/README.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
